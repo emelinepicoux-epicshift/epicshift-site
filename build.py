@@ -51,6 +51,7 @@ CONFIG = {
     },
     "bandeau_fetes": True,      # bandeau des fêtes (affiché jusqu'au 31/12/2026)
     "bandeau_cap": True,        # bandeau « Cap ou pas Cap ? » (affiché du 01/01 au 12/02/2027)
+    "cap_interet_url": "https://tally.so/r/jeLZZa",   # formulaire Tally : intérêt / questions / prochaine édition de Cap ou pas Cap ?
     "cap_url": "https://calendly.com/ohanature/cap-ou-pas-cap?month=2027-02",              # lien d'inscription à la journée du 12 février (Calendly de Tracy)
     "apercu_reperes": os.environ.get("EPIC_APERCU", "1") != "0",   # EPIC_APERCU=0 pour la version en ligne     # True = repères de blocs et emplacements photo visibles (False avant la mise en ligne)
     "avis": [],                 # vrais avis Google : [("texte", "Prénom"), ...]
@@ -1203,6 +1204,7 @@ if IV.get("url") and IV.get("slug"):
 # ======================= ÉVÉNEMENT : CAP OU PAS CAP ? =======================
 cap_btn = (f'<a class="btn"{ext(C["cap_url"])}>Réserver ma place</a>' if C.get("cap_url")
            else f'<a class="btn"{ext(C["instagram_url"])}>Écris « CAP » en commentaire sur Instagram</a>')
+cap_interet = (f'<a class="btn ghost"{ext(C["cap_interet_url"])}>Pas encore décidé·e ? Je laisse mes coordonnées</a>' if C.get("cap_interet_url") else "")
 cap_note = "" if C.get("cap_url") else '<p style="font-size:.9rem;color:var(--gris);margin-top:10px">Le lien d\'inscription arrive très vite. En attendant, écris « CAP » en commentaire de la publication et on t\'envoie le programme.</p>'
 PHASES = [("La boussole", "Découvrir comment tu décides vraiment, par ta tête et par ton corps, avec le human design comme grille de lecture."),
           ("Le billet", "Écrire ton pourquoi, ce qui te fait te lever le matin, et vérifier qu'il sonne juste."),
@@ -1225,7 +1227,7 @@ cap = f'''<section class="hero">{ARC_BD}<div class="wrap grid2">
   {T("K1")}<span class="script surligne">Clarifier · Ancrer · Propulser</span><br>
   <h1>Cap ou pas Cap ?</h1>
   <p class="lead">Une journée pour faire le tri dans ton entreprise, fixer ton prochain cap et passer à l'action. <strong>Vendredi 12 février 2027, de 9 h 30 à 17 h, à Vitry-en-Artois (62)</strong>, à une vingtaine de minutes d'Arras.</p>
-  <div class="ctas">{cap_btn}</div>{cap_note}
+  <div class="ctas">{cap_btn}{cap_interet}</div>{cap_note}
  </div>
  <div class="photo r11"><img src="{{r}}img/cap-ou-pas-cap.jpg" alt="Save the date Cap ou pas Cap ? : vendredi 12 février 2027, 9 h 30 – 17 h, Vitry-en-Artois" width="900" height="900"></div>
 </div></section>
@@ -1251,7 +1253,7 @@ cap = f'''<section class="hero">{ARC_BD}<div class="wrap grid2">
    <li><strong>Tarif réduit :</strong> 130 € TTC par personne, si tu viens en duo ou si tu es membre d'un réseau partenaire</li>
    <li><strong>Inclus :</strong> matériel, supports et déjeuner partagé</li>
   </ul>
-  {cap_btn}
+  <div class="ctas">{cap_btn}{cap_interet}</div>
  </div>
 </div></section>
 <section><div class="wrap">
@@ -1278,7 +1280,12 @@ cap = f'''<section class="hero">{ARC_BD}<div class="wrap grid2">
   <p style="margin:0"><strong>Tracy Donné</strong> : kinésiologue certifiée installée à Vitry-en-Artois et animatrice Brain Gym, elle accompagne au naturel par une approche psychocorporelle et remet le corps au cœur des décisions. <a href="https://naturel-emoi.fr/" target="_blank" rel="noopener">naturel-emoi.fr</a></p>
  </div>
 </div></section>
-''' + CTA
+''' + (f'''<section><div class="wrap"><div class="carte centre" style="max-width:820px;margin:0 auto">
+<span class="script surligne">Cap ou pas Cap ?</span>
+<h2>Une question sur la journée ?</h2>
+<p class="lead" style="margin:0 auto 26px">Tu hésites, tu veux en savoir plus ou tu n'es pas disponible le 12 février mais tu veux être prévenu·e de la prochaine édition ?<br>Laisse-nous tes coordonnées : on te recontacte sous 48 h.</p>
+<a class="btn"{ext(C["cap_interet_url"])}>Écris-nous</a>
+</div></div></section>''' if C.get("cap_interet_url") else CTA)
 page("cap-ou-pas-cap.html", "Cap ou pas Cap ? Journée entrepreneurs le 12 février 2027 à Vitry-en-Artois | Epic Shift",
      "Une journée pour faire le tri dans ton entreprise, fixer ton cap 2027 et passer à l'action. Vendredi 12 février 2027 à Vitry-en-Artois (62), avec Emeline Picoux et Tracy Donné. 150 €, déjeuner inclus.",
      cap, schemas=[CAP_EVENT], breadcrumb=[("Ateliers", "ateliers.html"), ("Cap ou pas Cap ?", "cap-ou-pas-cap.html")], og_type="website", og_image="og-cap-ou-pas-cap.jpg")
