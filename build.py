@@ -957,11 +957,22 @@ PODCAST = {"@context": "https://schema.org", "@type": "PodcastSeries", "name": "
            "url": C["podcast_url"] or C["site_url"] + "/podcast.html", "image": C["site_url"] + "/img/podcast-cover.jpg"}
 if C.get("apple_url"): PODCAST["sameAs"] = [C["apple_url"]]
 pod_schemas = [PODCAST]
+def video_schema(iv):  # VideoObject conforme Google : vignette, date ISO avec fuseau, lecteur intégré YouTube
+    import re as _re
+    m = _re.search(r"(?:v=|youtu\.be/|embed/)([\w-]{11})", iv["video_url"])
+    vid = m.group(1) if m else None
+    d = iv.get("date") or ""
+    if len(d) == 10: d += "T00:00:00+01:00"
+    v = {"@type": "VideoObject", "name": iv["titre"], "description": iv.get("chapo") or iv["titre"], "uploadDate": d, "url": iv["video_url"]}
+    if vid:
+        v["thumbnailUrl"] = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+        v["embedUrl"] = f"https://www.youtube.com/embed/{vid}"
+    return v
 if IV.get("url"):
     pod_schemas.append({"@context": "https://schema.org", "@type": "PodcastEpisode", "name": IV["titre"], "url": IV["url"],
         "partOfSeries": {"@type": "PodcastSeries", "name": IV["podcast"]}, "datePublished": IV.get("date") or None,
         "actor": {"@id": PERSON_ID}, "about": "Interview d'Emeline Picoux, fondatrice d'Epic Shift", "episodeNumber": IV.get("numero"),
-        "associatedMedia": {"@type": "VideoObject", "name": IV["titre"], "contentUrl": IV.get("video_url"), "uploadDate": IV.get("date"), "description": IV.get("chapo")} if IV.get("video_url") else None})
+        "associatedMedia": video_schema(IV) if IV.get("video_url") else None})
 podcast = hero("Le podcast Epic Shift",
                "Chaque jeudi, un épisode court pour faire le point sur ta carrière sans tout plaquer : reconversion, perte de sens, décisions, limites. Un vécu, un cas concret, un exercice.",
                fil=["Podcast"], script="Dans tes oreilles", code="O1", photo="PH5",
