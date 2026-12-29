@@ -67,7 +67,7 @@ NOM = "Emeline Picoux"
 MARQUE = "Epic Shift"
 
 # Quel appel découverte selon la page : bilan, entrepreneur, ou page Contact pour choisir
-PAGES_BILAN = {"bilan-de-competences.html", "blog/faire-le-point-pas-tout-quitter.html", "blog/perte-de-sens-metier-ou-environnement.html"}
+PAGES_BILAN = {"bilan-de-competences.html", "bilan-de-competences-carvin.html", "blog/faire-le-point-pas-tout-quitter.html", "blog/perte-de-sens-metier-ou-environnement.html"}
 PAGES_ENTREP = {"accompagnement-entrepreneurs.html", "ateliers.html"}
 def booking(path=""):
     if path in PAGES_BILAN: return C["booking_url"]
@@ -227,6 +227,7 @@ def page(path, title, desc, body, schemas=(), breadcrumb=None, og_type="website"
     </div>
     <div><h3>Accompagnements</h3><ul>
       <li><a href="{r}bilan-de-competences.html">Bilan de compétences à distance</a></li>
+      <li><a href="{r}bilan-de-competences-carvin.html">Bilan de compétences à Carvin et environs</a></li>
       <li><a href="{r}accompagnement-entrepreneurs.html">Accompagnement d'entrepreneurs</a></li>
       <li><a href="{r}ateliers.html">Ateliers « Le shift du mois »</a></li>
       <li><a href="{r}cap-ou-pas-cap.html">Cap ou pas Cap ? (12 février 2027)</a></li>
@@ -638,6 +639,7 @@ bilan = hero("Bilan de compétences à distance, finançable CPF",
   </ul>
   <p style="font-size:.9rem;color:var(--gris)">On regarde ensemble la solution de financement qui te correspond pendant l'appel découverte. Avec le CPF, un reste à charge peut s'appliquer selon tes droits.</p>
   <p style="font-size:.9rem;color:var(--gris)">Bilan réalisé au sein de CoopConnexion, organisme certifié Qualiopi au titre des bilans de compétences.</p>
+  <p style="font-size:.9rem;margin:0">Tu habites autour de Carvin ? Découvre <a href="{{r}}bilan-de-competences-carvin.html">le bilan de compétences à Carvin et dans le bassin minier</a>.</p>
   <div class="ctas" style="margin-top:12px"><a class="btn" href="{{bk}}">Réserver mon appel découverte</a><a class="btn ghost"{ext(C["cpf_url"])}>Voir mon bilan sur Mon Compte Formation</a></div>
  </div>
 </div></section>
@@ -1336,6 +1338,93 @@ page("contact.html", "Contact & appel découverte offert | Epic Shift – Emelin
      contact, breadcrumb=[("Contact", "contact.html")])
 page("mentions-legales.html", "Mentions légales & confidentialité | Epic Shift",
      "Mentions légales, informations sur la coopérative CoopConnexion et politique de confidentialité du site Epic Shift (Emeline Picoux).", ml)
+
+# ======================= PAGE LOCALE : BILAN À CARVIN ET DANS LE BASSIN MINIER =======================
+AGGLO = ["Carvin", "Hénin-Beaumont", "Courrières", "Oignies", "Libercourt", "Montigny-en-Gohelle", "Rouvroy",
+         "Drocourt", "Dourges", "Noyelles-Godault", "Évin-Malmaison", "Courcelles-lès-Lens", "Leforest", "Bois-Bernard"]
+ALENTOURS = ["Lens", "Liévin", "Douai", "Arras", "Béthune", "Seclin", "Lille"]
+FAQ_LOCAL = [
+    ("J'habite à Carvin ou dans le bassin minier : faut-il me déplacer pour le bilan ?",
+     "Non. Toutes les séances du bilan se font en visio : tu restes chez toi, sans trajet sur l'A1 ni temps perdu dans les bouchons. C'est le même accompagnement, avec une consultante qui vit et travaille à Carvin."),
+    ("Je travaille à Lens, Douai, Arras ou Lille : est-ce que c'est possible ?",
+     "Oui. Comme tout se passe en visio, peu importe où tu habites ou travailles : Carvin, Hénin-Beaumont, Lens, Douai, Arras, Lille… ou ailleurs en France."),
+    ("Mon agence France Travail peut-elle financer mon bilan de compétences ?",
+     "Si tu es demandeur·se d'emploi, parles-en à ton conseiller : un financement par France Travail peut être étudié selon ta situation. À Carvin, l'agence France Travail se trouve 189 avenue de la République ; elle accueille les habitants de Carvin, Courrières, Libercourt et Oignies. On regarde aussi ensemble ta situation pendant l'appel découverte."),
+    ("Quelle différence entre le conseil en évolution professionnelle (CEP) et le bilan de compétences ?",
+     "Le CEP est un service public gratuit et confidentiel pour faire le point sur ta situation et t'orienter. Le bilan de compétences est un accompagnement plus approfondi, de 15 heures chez Epic Shift, pour explorer qui tu es, ce que tu sais faire et vérifier tes pistes sur le terrain. Les deux sont complémentaires : le CEP peut d'ailleurs t'aider à préparer ton projet et son financement."),
+    ("Comment financer un bilan de compétences quand on habite autour de Carvin ?",
+     "Les solutions sont les mêmes partout en France : ton CPF (le bilan Epic Shift est référencé sur Mon Compte Formation sous l'organisme CoopConnexion ; selon tes droits, un reste à charge peut s'appliquer), ton employeur ou son OPCO, France Travail si tu es demandeur·se d'emploi, certains FAF pour les indépendant·es, ou l'autofinancement. On fait le point ensemble pendant l'appel découverte."),
+]
+h_fl, s_fl = faq_block(FAQ_LOCAL)
+SERVICE_LOCAL = {"@context": "https://schema.org", "@type": "Service",
+    "name": "Bilan de compétences à Carvin et dans le bassin minier (100 % en visio)",
+    "serviceType": "Bilan de compétences", "provider": {"@id": ORG_ID},
+    "areaServed": [{"@type": "City", "name": v} for v in AGGLO + ALENTOURS] + [{"@type": "AdministrativeArea", "name": "Pas-de-Calais"}],
+    "description": "Bilan de compétences de 15 heures, 100 % en visio, avec une consultante basée à Carvin, pour les habitants et salariés de l'agglomération d'Hénin-Carvin et du bassin minier. Finançable par le CPF, l'employeur, France Travail ou en autofinancement.",
+    "url": C["site_url"] + "/bilan-de-competences-carvin.html"}
+puces = lambda villes: '<ul class="inventaire">' + "".join(f"<li>{v}</li>" for v in villes) + "</ul>"
+local = hero("Bilan de compétences à Carvin et dans le bassin minier",
+             "Tu vis ou travailles à Carvin, Hénin-Beaumont, Courrières, Oignies, Libercourt, Lens ou Douai ? Je t'accompagne pour faire le point sur ta vie pro, avec un bilan de compétences de 15 heures, 100 % en visio, finançable par le CPF. Une consultante d'ici, sans trajet.",
+             fil=['<a href="{r}bilan-de-competences.html">Bilan de compétences</a>', "Carvin et bassin minier"],
+             script="Près de chez toi", code="L1", photo="PH1") + f'''
+<section class="creme2"><div class="wrap grid2" style="align-items:start">
+ <div>{T("L2")}
+  <h2>Une consultante d'ici, en visio</h2>
+  <p>Je m'appelle Emeline Picoux, je vis et je travaille à Carvin. J'ai lancé Epic Shift en septembre 2026, au sein de la coopérative CoopConnexion, après plus de dix ans dans les ressources humaines et le management.</p>
+  <p>J'ai choisi de mener tous mes bilans en visio. Pour toi, ça veut dire :</p>
+  <ul class="liste">
+   <li><strong>Pas de trajet</strong> : pas d'A1 aux heures de pointe, pas de parking à chercher. Tu te connectes depuis chez toi.</li>
+   <li><strong>Un vrai rendez-vous avec toi-même</strong>, dans un endroit où tu te sens bien, avec ton café ou ton thé.</li>
+   <li><strong>Le même accompagnement</strong> qu'en face à face : écoute, exercices, tests, enquêtes sur le terrain et synthèse écrite.</li>
+  </ul>
+ </div>
+ <div class="carte">{T("L3")}
+  <h3>Le bilan Epic Shift en bref</h3>
+  <ul class="liste">
+   <li><strong>Durée :</strong> 15 heures, en 9 étapes</li>
+   <li><strong>Format :</strong> 100 % en visio</li>
+   <li><strong>Financement :</strong> CPF, employeur ou OPCO, France Travail, certains FAF, ou autofinancement</li>
+   <li><strong>À la fin :</strong> ta synthèse écrite et tous tes travaux, confidentiels</li>
+   <li><strong>Après :</strong> un point de suivi 6 mois plus tard</li>
+  </ul>
+  <p style="font-size:.9rem;color:var(--gris)">Bilan réalisé au sein de CoopConnexion, organisme certifié Qualiopi au titre des bilans de compétences.</p>
+  <a class="btn ghost" href="{{r}}bilan-de-competences.html#niveaux">Découvrir les 9 niveaux du bilan</a>
+ </div>
+</div></section>
+<section><div class="wrap">
+ {T("L4")}<span class="script">Mon territoire</span>
+ <h2>J'accompagne les habitants de l'agglo d'Hénin-Carvin…</h2>
+ {puces(AGGLO)}
+ <h3 style="margin-top:28px">… et de tout le bassin minier et ses alentours</h3>
+ {puces(ALENTOURS)}
+ <p>Et comme tout se passe en visio, je t'accompagne aussi si tu as déménagé loin du Pas-de-Calais.</p>
+</div></section>
+<section class="creme2"><div class="wrap grid2" style="align-items:start">
+ <div>{T("L5")}
+  <h2>Les relais utiles autour de toi</h2>
+  <p>Le bilan de compétences n'est pas le seul appui possible. Selon ta situation, d'autres relais, gratuits, peuvent t'aider à y voir clair ou à financer ton projet :</p>
+  <ul class="liste">
+   <li><strong>Le conseil en évolution professionnelle (CEP)</strong> : un service public gratuit et confidentiel pour faire le point et t'orienter. Pour les salariés du privé et les indépendants, tu trouves ton conseiller sur <a href="https://www.mon-cep.org/" target="_blank" rel="noopener">mon-cep.org</a>.</li>
+   <li><strong>France Travail</strong>, si tu es demandeur·se d'emploi. À Carvin, l'agence se trouve 189 avenue de la République et accueille les habitants de Carvin, Courrières, Libercourt et Oignies.</li>
+   <li><strong>L'Apec</strong> si tu es cadre, <strong>la Mission locale</strong> si tu as moins de 26 ans, <strong>Cap emploi</strong> si tu es en situation de handicap.</li>
+  </ul>
+ </div>
+ <div class="encart" style="margin-top:0">{T("L6")}
+  <p><strong>CEP ou bilan de compétences ?</strong></p>
+  <p>Les deux se complètent. Le CEP t'oriente et t'aide à monter ton projet. Le bilan va plus loin : 15 heures pour explorer qui tu es, ce que tu sais faire, ce qui compte pour toi, et vérifier tes pistes sur le terrain avant de décider.</p>
+  <p>Tu hésites ? On en parle pendant l'appel découverte : si un autre relais est plus adapté à ta situation, je te le dirai.</p>
+ </div>
+</div></section>
+<section><div class="wrap">
+ {T("L7")}<h2>Tes questions</h2>
+ {h_fl}
+</div></section>
+''' + CTA
+page("bilan-de-competences-carvin.html",
+     "Bilan de compétences à Carvin, Hénin-Beaumont, Lens, Douai – en visio | Epic Shift",
+     "Bilan de compétences avec une consultante basée à Carvin : 15 h 100 % en visio, finançable CPF, pour les habitants de l'agglo d'Hénin-Carvin, Lens, Douai et du bassin minier.",
+     local, schemas=[SERVICE_LOCAL, s_fl],
+     breadcrumb=[("Bilan de compétences", "bilan-de-competences.html"), ("Carvin et bassin minier", "bilan-de-competences-carvin.html")])
 
 # ======================= 404 / sitemap / robots / llms =======================
 page("404.html", "Page introuvable | Epic Shift", "Cette page n'existe pas ou plus.",
