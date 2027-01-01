@@ -1,0 +1,1029 @@
+{
+ "score": 62,
+ "nb_pages": 17,
+ "problemes_site": [],
+ "conseils_site": [],
+ "geo": {
+  "llms_txt": true,
+  "faq_schema": 5,
+  "organisation_schema": true,
+  "personne_schema": true,
+  "ia_bloquees": []
+ },
+ "mots_cles": {
+  "bilan local": {
+   "page": "bilan-de-competences-carvin.html",
+   "existe": true,
+   "requetes": [
+    "bilan de compétences carvin",
+    "bilan de compétences hénin-beaumont",
+    "bilan de compétences lens",
+    "bilan de compétences douai",
+    "bilan de compétences pas-de-calais",
+    "bilan de compétences bassin minier"
+   ],
+   "termes": {
+    "bilan de compétences": {
+     "titre": true,
+     "description": true,
+     "h1": true,
+     "occurrences": 15
+    },
+    "carvin": {
+     "titre": true,
+     "description": true,
+     "h1": true,
+     "occurrences": 17
+    }
+   },
+   "liens_entrants": 16,
+   "mots": 878
+  },
+  "entrepreneurs": {
+   "page": "accompagnement-entrepreneurs.html",
+   "existe": true,
+   "requetes": [
+    "accompagnement entrepreneur carvin",
+    "accompagnement entrepreneur pas-de-calais",
+    "mentor entrepreneur hauts-de-france",
+    "coaching entrepreneur lens",
+    "accompagnement entrepreneur en ligne"
+   ],
+   "termes": {
+    "entrepreneur": {
+     "titre": true,
+     "description": true,
+     "h1": true,
+     "occurrences": 12
+    },
+    "accompagnement": {
+     "titre": true,
+     "description": false,
+     "h1": true,
+     "occurrences": 10
+    }
+   },
+   "liens_entrants": 16,
+   "mots": 586
+  }
+ },
+ "pages": [
+  {
+   "page": "404.html",
+   "url": "https://www.epicshift.fr/404.html",
+   "titre": "Page introuvable | Epic Shift",
+   "titre_len": 29,
+   "description": "Cette page n'existe pas ou plus.",
+   "description_len": 32,
+   "h1": [
+    "Game over ? Pas du tout."
+   ],
+   "h2": [],
+   "mots": 20,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [],
+   "noindex": true,
+   "problemes": [],
+   "conseils": [],
+   "liens_entrants": 0
+  },
+  {
+   "page": "a-propos.html",
+   "url": "https://www.epicshift.fr/a-propos.html",
+   "titre": "Emeline Picoux, fondatrice d'Epic Shift | Bilan de compétences et mentorat",
+   "titre_len": 74,
+   "description": "Qui est Emeline Picoux ? Plus de 10 ans de management et RH, passée elle-même par un bilan de compétences, consultante en bilan de compétences, mentore d'entrepreneurs et accompagnante Human Design. Entrepreneure associée de CoopConnexion.",
+   "description_len": 239,
+   "h1": [
+    "Emeline Picoux, fondatrice d'Epic Shift"
+   ],
+   "h2": [
+    "Mon parcours, niveau par niveau",
+    "Ce que j'apporte",
+    "Ce qui compte pour moi",
+    "Un chemin, un pas de côté, un déclic"
+   ],
+   "mots": 1031,
+   "images": 6,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "Person",
+    "PodcastEpisode",
+    "PodcastSeries",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (74 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (239 car.) : vise 120 à 160"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "accompagnement-entrepreneurs.html",
+   "url": "https://www.epicshift.fr/accompagnement-entrepreneurs.html",
+   "titre": "Accompagnement d'entrepreneurs & transitions pro : structure, prix, posture | Epic Shift",
+   "titre_len": 88,
+   "description": "Entrepreneur·e débordé·e ou salarié·e en transition ? Emeline Picoux t'accompagne en visio : structure, positionnement, prix, posture, repositionnement. Coaching 120 €/h, cadrage sur devis.",
+   "description_len": 189,
+   "h1": [
+    "Accompagnement d'entrepreneurs & transitions pro"
+   ],
+   "h2": [
+    "Quand faire appel à moi ?",
+    "Les 6 leviers qu'on travaille",
+    "Tu veux redevenir salarié·e ?",
+    "Questions fréquentes"
+   ],
+   "mots": 586,
+   "images": 4,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "Answer",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "FAQPage",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "PostalAddress",
+    "ProfessionalService",
+    "Question",
+    "Service",
+    "UnitPriceSpecification"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (88 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (189 car.) : vise 120 à 160"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "ateliers.html",
+   "url": "https://www.epicshift.fr/ateliers.html",
+   "titre": "Ateliers gratuits en visio « Le shift du mois » | Epic Shift – Emeline Picoux",
+   "titre_len": 77,
+   "description": "Un mardi par mois, de 14 h à 15 h, un atelier gratuit en visio pour avancer sur ta vie pro : valeur de ton heure, priorités, dire non, énergie. Programme 2027.",
+   "description_len": 159,
+   "h1": [
+    "Ateliers « Le shift du mois »"
+   ],
+   "h2": [
+    "Ton parcours de janvier à juin 2027",
+    "Cap ou pas Cap ?",
+    "Comment ça se passe ?"
+   ],
+   "mots": 422,
+   "images": 4,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "Event",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "Person",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service",
+    "VirtualLocation"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (77 car.) : Google risque de le couper après ~60 caractères"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "bilan-de-competences-carvin.html",
+   "url": "https://www.epicshift.fr/bilan-de-competences-carvin.html",
+   "titre": "Bilan de compétences à Carvin, Hénin-Beaumont, Lens, Douai – en visio | Epic Shift",
+   "titre_len": 82,
+   "description": "Bilan de compétences avec une consultante basée à Carvin : 15 h 100 % en visio, finançable CPF, pour les habitants de l'agglo d'Hénin-Carvin, Lens, Douai et du bassin minier.",
+   "description_len": 174,
+   "h1": [
+    "Bilan de compétences à Carvin et dans le bassin minier"
+   ],
+   "h2": [
+    "Une consultante d'ici, en visio",
+    "J'accompagne les habitants de l'agglo d'Hénin-Carvin…",
+    "Les relais utiles autour de toi",
+    "Tes questions"
+   ],
+   "mots": 878,
+   "images": 4,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "Answer",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "FAQPage",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "PostalAddress",
+    "ProfessionalService",
+    "Question",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (82 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (174 car.) : vise 120 à 160"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "bilan-de-competences.html",
+   "url": "https://www.epicshift.fr/bilan-de-competences.html",
+   "titre": "Bilan de compétences à distance finançable CPF – 15 h en visio | Epic Shift, Carvin",
+   "titre_len": 83,
+   "description": "Bilan de compétences 100 % en visio, finançable CPF, avec Emeline Picoux : 15 h en 9 étapes pour sortir du flou et décider, sans forcément tout quitter. Aussi pensé pour les entrepreneurs.",
+   "description_len": 188,
+   "h1": [
+    "Bilan de compétences à distance, finançable CPF"
+   ],
+   "h2": [
+    "Pour qui ?",
+    "Métier ou environnement ?",
+    "Succès débloqué !",
+    "9 niveaux pour passer du flou à la clarté",
+    "Ce que tu y gagnes",
+    "Tes questions sur le bilan"
+   ],
+   "mots": 1580,
+   "images": 4,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "blog/perte-de-sens-metier-ou-environnement.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "Answer",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "FAQPage",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "PostalAddress",
+    "ProfessionalService",
+    "Question",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (83 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (188 car.) : vise 120 à 160"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "blog/faire-le-point-pas-tout-quitter.html",
+   "url": "https://www.epicshift.fr/blog/faire-le-point-pas-tout-quitter.html",
+   "titre": "Bilan de compétences : faire le point sans tout quitter | Epic Shift",
+   "titre_len": 68,
+   "description": "Un bilan de compétences ne mène pas forcément à une reconversion. Ce qu'il permet vraiment, pour qui, et comment savoir si c'est le bon moment. Par Emeline Picoux.",
+   "description_len": 163,
+   "h1": [
+    "Bilan de compétences : faire le point, ce n'est pas tout quitter"
+   ],
+   "h2": [
+    "Le bilan de compétences, c'est quoi vraiment ?",
+    "Pourquoi on croit qu'il faut tout plaquer",
+    "Les vraies issues d'un bilan",
+    "Comment savoir si c'est le bon moment ?",
+    "Et concrètement, on commence comment ?"
+   ],
+   "mots": 547,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "../a-propos.html",
+    "../accompagnement-entrepreneurs.html",
+    "../ateliers.html",
+    "../bilan-de-competences-carvin.html",
+    "../bilan-de-competences.html",
+    "../blog/index.html",
+    "../cap-ou-pas-cap.html",
+    "../contact.html",
+    "../faq.html",
+    "../index.html",
+    "../mentions-legales.html",
+    "../podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BlogPosting",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "Person",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (68 car.) : Google risque de le couper après ~60 caractères"
+   ],
+   "liens_entrants": 3
+  },
+  {
+   "page": "blog/index.html",
+   "url": "https://www.epicshift.fr/blog/index.html",
+   "titre": "Blog reconversion, bilan de compétences & posture pro | Epic Shift",
+   "titre_len": 66,
+   "description": "Les articles d'Emeline Picoux (Epic Shift) : bilan de compétences, perte de sens au travail, indécision, reconversion, posture d'entrepreneur·e.",
+   "description_len": 144,
+   "h1": [
+    "Le blog Epic Shift"
+   ],
+   "h2": [],
+   "mots": 225,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "../a-propos.html",
+    "../accompagnement-entrepreneurs.html",
+    "../ateliers.html",
+    "../bilan-de-competences-carvin.html",
+    "../bilan-de-competences.html",
+    "../blog/faire-le-point-pas-tout-quitter.html",
+    "../blog/index.html",
+    "../blog/interview-libertes-en-vrai-liberte-d-etre-differente.html",
+    "../blog/perte-de-sens-metier-ou-environnement.html",
+    "../blog/peur-de-decider-choix-reversibles.html",
+    "../cap-ou-pas-cap.html",
+    "../contact.html",
+    "../faq.html",
+    "../index.html",
+    "../mentions-legales.html",
+    "../podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (66 car.) : Google risque de le couper après ~60 caractères",
+    "Contenu mince (225 mots) : Google et les IA préfèrent des pages qui répondent vraiment à une question"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "blog/interview-libertes-en-vrai-liberte-d-etre-differente.html",
+   "url": "https://www.epicshift.fr/blog/interview-libertes-en-vrai-liberte-d-etre-differente.html",
+   "titre": "La liberté d'être différente avec Emeline : Emeline Picoux invitée de Libertés en vrai (et en vrac) | Epic Shift",
+   "titre_len": 112,
+   "description": "Emeline Picoux (Epic Shift) est l'invitée du podcast Libertés en vrai (et en vrac) : La liberté d'être différente avec Emeline.",
+   "description_len": 127,
+   "h1": [
+    "La liberté d'être différente avec Emeline"
+   ],
+   "h2": [
+    "Ce dont on a parlé",
+    "Ce que ça dit de ma façon d'accompagner"
+   ],
+   "mots": 396,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "../a-propos.html",
+    "../accompagnement-entrepreneurs.html",
+    "../ateliers.html",
+    "../bilan-de-competences-carvin.html",
+    "../bilan-de-competences.html",
+    "../blog/index.html",
+    "../cap-ou-pas-cap.html",
+    "../contact.html",
+    "../faq.html",
+    "../index.html",
+    "../mentions-legales.html",
+    "../podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BlogPosting",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "Person",
+    "PodcastEpisode",
+    "PodcastSeries",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (112 car.) : Google risque de le couper après ~60 caractères"
+   ],
+   "liens_entrants": 3
+  },
+  {
+   "page": "blog/perte-de-sens-metier-ou-environnement.html",
+   "url": "https://www.epicshift.fr/blog/perte-de-sens-metier-ou-environnement.html",
+   "titre": "Perte de sens au travail : métier ou environnement ? Le test avant de démissionner",
+   "titre_len": 82,
+   "description": "Tu as tout pour être bien au travail mais tu t'éteins ? Avant de démissionner, fais le test : est-ce ton métier ou ton environnement qui coince ? Méthode d'Emeline Picoux.",
+   "description_len": 171,
+   "h1": [
+    "Perte de sens au travail : le problème, c'est ton métier ou ton environnement ?"
+   ],
+   "h2": [
+    "La perte de sens, un signal à écouter",
+    "Métier ou environnement : deux problèmes, deux solutions",
+    "Le test en 3 questions",
+    "Et si c'est un peu des deux ?",
+    "Avant de démissionner"
+   ],
+   "mots": 517,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "../a-propos.html",
+    "../accompagnement-entrepreneurs.html",
+    "../ateliers.html",
+    "../bilan-de-competences-carvin.html",
+    "../bilan-de-competences.html",
+    "../blog/index.html",
+    "../cap-ou-pas-cap.html",
+    "../contact.html",
+    "../faq.html",
+    "../index.html",
+    "../mentions-legales.html",
+    "../podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BlogPosting",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "Person",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (82 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (171 car.) : vise 120 à 160"
+   ],
+   "liens_entrants": 4
+  },
+  {
+   "page": "blog/peur-de-decider-choix-reversibles.html",
+   "url": "https://www.epicshift.fr/blog/peur-de-decider-choix-reversibles.html",
+   "titre": "Peur de décider, indécision : comment trancher sans s'épuiser | Epic Shift",
+   "titre_len": 74,
+   "description": "L'indécision est un gros mangeur d'énergie. Comprendre pourquoi tu bloques, distinguer choix réversibles et irréversibles, et passer à l'action. Par Emeline Picoux.",
+   "description_len": 164,
+   "h1": [
+    "Peur de décider ? La plupart de tes choix sont réversibles"
+   ],
+   "h2": [
+    "Pourquoi on n'arrive pas à décider",
+    "Étape 1 : pose ton intention",
+    "Étape 2 : réversible ou pas ?",
+    "Étape 3 : connais ta façon de décider",
+    "Étape 4 : enfile ta veste",
+    "Et quand la décision concerne ta vie pro ?"
+   ],
+   "mots": 483,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "../a-propos.html",
+    "../accompagnement-entrepreneurs.html",
+    "../ateliers.html",
+    "../bilan-de-competences-carvin.html",
+    "../bilan-de-competences.html",
+    "../blog/index.html",
+    "../cap-ou-pas-cap.html",
+    "../contact.html",
+    "../faq.html",
+    "../index.html",
+    "../mentions-legales.html",
+    "../podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BlogPosting",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "Person",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (74 car.) : Google risque de le couper après ~60 caractères"
+   ],
+   "liens_entrants": 3
+  },
+  {
+   "page": "cap-ou-pas-cap.html",
+   "url": "https://www.epicshift.fr/cap-ou-pas-cap.html",
+   "titre": "Cap ou pas Cap ? Journée entrepreneurs le 12 février 2027 à Vitry-en-Artois | Epic Shift",
+   "titre_len": 88,
+   "description": "Une journée pour faire le tri dans ton entreprise, fixer ton cap 2027 et passer à l'action. Vendredi 12 février 2027 à Vitry-en-Artois (62), avec Emeline Picoux et Tracy Donné. 150 €, déjeuner inclus.",
+   "description_len": 200,
+   "h1": [
+    "Cap ou pas Cap ?"
+   ],
+   "h2": [
+    "Pour toi si…",
+    "Quatre étapes pour fixer ton cap 2027",
+    "Tu repars avec",
+    "Une question sur la journée ?"
+   ],
+   "mots": 595,
+   "images": 4,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "Event",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "Person",
+    "Place",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (88 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (200 car.) : vise 120 à 160"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "contact.html",
+   "url": "https://www.epicshift.fr/contact.html",
+   "titre": "Contact & appel découverte offert | Epic Shift – Emeline Picoux, Carvin",
+   "titre_len": 71,
+   "description": "Réserve ton appel découverte de 30 minutes, offert, avec Emeline Picoux (Epic Shift) : bilan de compétences à distance finançable CPF, accompagnement d'entrepreneurs, ateliers.",
+   "description_len": 176,
+   "h1": [
+    "Réserve ton appel découverte"
+   ],
+   "h2": [],
+   "mots": 106,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (71 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (176 car.) : vise 120 à 160",
+    "Contenu mince (106 mots) : Google et les IA préfèrent des pages qui répondent vraiment à une question"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "faq.html",
+   "url": "https://www.epicshift.fr/faq.html",
+   "titre": "FAQ bilan de compétences CPF, visio & accompagnement | Epic Shift",
+   "titre_len": 65,
+   "description": "Durée, CPF, visio, confidentialité, bilan pour entrepreneurs, tarifs, ateliers, Human Design : les réponses d'Emeline Picoux (Epic Shift, Carvin).",
+   "description_len": 146,
+   "h1": [
+    "Questions fréquentes"
+   ],
+   "h2": [
+    "Tes questions, mes réponses"
+   ],
+   "mots": 1275,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "Answer",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "FAQPage",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "PostalAddress",
+    "ProfessionalService",
+    "Question",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [],
+   "liens_entrants": 16
+  },
+  {
+   "page": "index.html",
+   "url": "https://www.epicshift.fr/",
+   "titre": "Bilan de compétences à distance finançable CPF & accompagnement d'entrepreneurs | Epic Shift",
+   "titre_len": 92,
+   "description": "Retrouve du souffle dans ta journée pro avec Emeline Picoux (Epic Shift) : bilan de compétences 100 % en visio finançable CPF, accompagnement d'entrepreneurs, ateliers gratuits. Carvin (62) et toute la France.",
+   "description_len": 209,
+   "h1": [
+    "Bilan de compétences à distance & accompagnement d'entrepreneurs"
+   ],
+   "h2": [
+    "D'où vient ton manque de souffle ?",
+    "Trois façons d'avancer ensemble",
+    "Ce que tu imagines… et la réalité avec moi",
+    "Salariée, entrepreneure… ou les deux : il n'y a pas de mauvaise case",
+    "À quoi ressemble un bilan avec moi ?",
+    "Qui suis-je ?",
+    "Le podcast Epic Shift",
+    "Questions fréquentes"
+   ],
+   "mots": 1319,
+   "images": 6,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/faire-le-point-pas-tout-quitter.html",
+    "blog/index.html",
+    "blog/interview-libertes-en-vrai-liberte-d-etre-differente.html",
+    "blog/perte-de-sens-metier-ou-environnement.html",
+    "blog/peur-de-decider-choix-reversibles.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "Answer",
+    "City",
+    "Country",
+    "FAQPage",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "Person",
+    "PodcastEpisode",
+    "PodcastSeries",
+    "PostalAddress",
+    "ProfessionalService",
+    "Question",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (92 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (209 car.) : vise 120 à 160"
+   ],
+   "liens_entrants": 16
+  },
+  {
+   "page": "mentions-legales.html",
+   "url": "https://www.epicshift.fr/mentions-legales.html",
+   "titre": "Mentions légales & confidentialité | Epic Shift",
+   "titre_len": 47,
+   "description": "Mentions légales, informations sur la coopérative CoopConnexion et politique de confidentialité du site Epic Shift (Emeline Picoux).",
+   "description_len": 132,
+   "h1": [
+    "Mentions légales & politique de confidentialité"
+   ],
+   "h2": [
+    "1. Éditeur du site",
+    "2. Directrice de la publication",
+    "3. Hébergement",
+    "4. Activité de bilan de compétences",
+    "5. Médiation de la consommation",
+    "6. Propriété intellectuelle",
+    "7. Responsabilité et liens externes",
+    "8. Données personnelles (RGPD)",
+    "9. Cookies",
+    "10. Droit applicable"
+   ],
+   "mots": 1014,
+   "images": 3,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/index.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "City",
+    "Country",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [],
+   "liens_entrants": 16
+  },
+  {
+   "page": "podcast.html",
+   "url": "https://www.epicshift.fr/podcast.html",
+   "titre": "Podcast Epic Shift : reconversion, bilan de compétences, équilibre pro | Emeline Picoux",
+   "titre_len": 87,
+   "description": "Le podcast Epic Shift d'Emeline Picoux : chaque jeudi, un épisode court sur la reconversion, la perte de sens, la décision et les limites. Sur Spotify et Apple Podcasts.",
+   "description_len": 169,
+   "h1": [
+    "Le podcast Epic Shift"
+   ],
+   "h2": [
+    "Le concept",
+    "Et si tu venais raconter ton virage ?",
+    "Les épisodes par thème",
+    "Les derniers épisodes"
+   ],
+   "mots": 588,
+   "images": 6,
+   "images_sans_alt": 0,
+   "liens_internes": [
+    "a-propos.html",
+    "accompagnement-entrepreneurs.html",
+    "ateliers.html",
+    "bilan-de-competences-carvin.html",
+    "bilan-de-competences.html",
+    "blog/faire-le-point-pas-tout-quitter.html",
+    "blog/index.html",
+    "blog/interview-libertes-en-vrai-liberte-d-etre-differente.html",
+    "blog/perte-de-sens-metier-ou-environnement.html",
+    "blog/peur-de-decider-choix-reversibles.html",
+    "cap-ou-pas-cap.html",
+    "contact.html",
+    "faq.html",
+    "index.html",
+    "mentions-legales.html",
+    "podcast.html"
+   ],
+   "schemas": [
+    "AdministrativeArea",
+    "BreadcrumbList",
+    "City",
+    "Country",
+    "ListItem",
+    "LocalBusiness",
+    "Offer",
+    "OfferCatalog",
+    "Organization",
+    "PodcastEpisode",
+    "PodcastSeries",
+    "PostalAddress",
+    "ProfessionalService",
+    "Service",
+    "VideoObject"
+   ],
+   "noindex": false,
+   "problemes": [],
+   "conseils": [
+    "Titre long (87 car.) : Google risque de le couper après ~60 caractères",
+    "Description longue (169 car.) : vise 120 à 160"
+   ],
+   "liens_entrants": 16
+  }
+ ],
+ "total_problemes": 0,
+ "total_conseils": 25
+}
