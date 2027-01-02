@@ -536,7 +536,7 @@ accueil = hero(
    <p>Pour avancer entre entrepreneur·es : on découvre gratuitement, puis on met en pratique en petit groupe.</p>
    <ul class="liste">
     <li><strong>Découvrir :</strong> le Shift du mois, 1 h en visio chaque mois, gratuit<span data-prochain-li{PROCHAIN_LI_ATTR}> (prochain : <span data-prochain>{PROCHAIN_ACC}</span>)</span></li>
-    <li><strong>Mettre en pratique :</strong> le Shift Lab, 2 ateliers en visio en petit groupe, 99 € TTC</li>
+    <li><strong>Mettre en pratique :</strong> <a href="{{r}}ateliers.html#shift-lab">le Shift Lab</a>, 2 ateliers en visio en petit groupe, 99 € TTC</li>
     <li data-jusquau="2027-02-12"><strong>En présentiel :</strong> Cap ou pas Cap&nbsp;?, la journée du 12 février à Vitry-en-Artois, 150 € TTC</li>
    </ul>{SCRIPT_PROCHAIN_ACC}{SCRIPT_JUSQUAU}
    <a class="btn" href="{{r}}ateliers.html">Voir les ateliers</a>
@@ -854,7 +854,7 @@ ateliers = hero("Les ateliers Epic Shift",
    <div class="shiftlab-corps">
     {SL_BADGE}
     <h2>Shift Lab janvier : Ton prix, chiffré et assumé</h2>
-    <p class="pont">Tu as calculé ton prix plancher au Shift du mois du 12 janvier ? Le Shift Lab t'aide à en faire ton vrai prix, en petit groupe, avec cohérence, bienveillance et coconstruction.</p>
+    <p class="pont">Le Shift du mois du 12 janvier t'aide à calculer ton prix plancher. Le Shift Lab t'aide à en faire ton vrai prix, en petit groupe, avec cohérence, bienveillance et coconstruction.</p>
     <p>2 ateliers en visio pour transformer ton prix plancher en vrai prix, et apprendre à l'annoncer sans trembler.</p>
     <ul class="liste">
      <li><strong>Lundi 18 janvier 2027, 9 h 30 - 10 h 30</strong> : on affine tes chiffres et on teste plusieurs scénarios.</li>
@@ -1553,12 +1553,13 @@ with open(os.path.join(OUT, ".nojekyll"), "w") as f:
     f.write("")
 llms = f"""# Epic Shift
 
-> Epic Shift est l'agence d'accompagnement professionnel d'Emeline Picoux, basée à Carvin (62220, Pas-de-Calais, Hauts-de-France), créée le 1er septembre 2026. Emeline Picoux est entrepreneure associée de la coopérative CoopConnexion (Lens). Fil rouge : retrouver du souffle dans sa journée pro. Offres : bilan de compétences de 15 heures, 100 % en visio, finançable par le CPF, l'employeur ou l'OPCO, France Travail ou en autofinancement ; accompagnement d'entrepreneurs et des transitions professionnelles (coaching individuel 120 €/h, cadrage sur devis) ; ateliers gratuits en visio « Le shift du mois ». Emeline Picoux a plus de 10 ans d'expérience en management et RH (management en grande distribution, recrutement, RH et SIRH) et a elle-même réalisé un bilan de compétences en 2025-2026 et anime le podcast Epic Shift. Premier contact : appel découverte de 30 minutes, offert.
+> Epic Shift est l'agence d'accompagnement professionnel d'Emeline Picoux, basée à Carvin (62220, Pas-de-Calais, Hauts-de-France), créée le 1er septembre 2026. Emeline Picoux est entrepreneure associée de la coopérative CoopConnexion (Lens). Fil rouge : retrouver du souffle dans sa journée pro. Offres : bilan de compétences de 15 heures, 100 % en visio, finançable par le CPF, l'employeur ou l'OPCO, France Travail ou en autofinancement ; accompagnement d'entrepreneurs et des transitions professionnelles (coaching individuel 120 €/h, cadrage sur devis) ; ateliers gratuits en visio « Le shift du mois », prolongés par le Shift Lab (2 ateliers payants en visio, en petit groupe de 8 personnes maximum, 99 € TTC) ; journée entrepreneurs « Cap ou pas Cap ? » en présentiel. Emeline Picoux a plus de 10 ans d'expérience en management et RH (management en grande distribution, recrutement, RH et SIRH) et a elle-même réalisé un bilan de compétences en 2025-2026 et anime le podcast Epic Shift. Premier contact : appel découverte de 30 minutes, offert.
 
 ## Pages principales
 - [Bilan de compétences à distance]({C['site_url']}/bilan-de-competences.html) : 15 h en visio, 9 étapes, synthèse écrite confidentielle, suivi à 6 mois.
 - [Accompagnement d'entrepreneurs]({C['site_url']}/accompagnement-entrepreneurs.html) : organisation, process, positionnement, mindset, posture.
 - [Ateliers « Le shift du mois »]({C['site_url']}/ateliers.html) : ateliers gratuits d'une heure en visio, un mardi par mois.
+- [Shift Lab]({C['site_url']}/ateliers.html#shift-lab) : 2 ateliers payants en visio, en petit groupe (8 personnes maximum), pour mettre en pratique la thématique du Shift du mois. Janvier 2027 : « Ton prix, chiffré et assumé », lundis 18 et 25 janvier, 9 h 30 – 10 h 30, 99 € TTC.
 - [Qui est Emeline Picoux]({C['site_url']}/a-propos.html) : plus de 10 ans de management et RH (grande distribution, recrutement, SIRH), son propre bilan de compétences, Human Design.
 - [Podcast Epic Shift]({C['site_url']}/podcast.html) : reconversion, bilan, équilibre pro, depuis mars 2026.
 - [FAQ]({C['site_url']}/faq.html)
