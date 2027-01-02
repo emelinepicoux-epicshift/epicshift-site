@@ -52,6 +52,9 @@ CONFIG = {
     "bandeau_fetes": True,      # bandeau des fêtes (affiché jusqu'au 31/12/2026)
     "bandeau_cap": True,        # bandeau « Cap ou pas Cap ? » (affiché du 01/01 au 12/02/2027)
     "cap_interet_url": "https://tally.so/r/jeLZZa",   # formulaire Tally : intérêt / questions / prochaine édition de Cap ou pas Cap ?
+    # --- Shift Lab (ateliers payants) ---
+    "shift_lab_url": "https://book.stripe.com/fZu3cw8Nvfe66UA8pees000",   # lien de paiement Stripe (Payment Link)
+    "shift_lab_complet": False,   # True quand les 8 places sont vendues : le bouton de paiement disparaît et le bloc affiche « Complet »
     "cap_url": "https://calendly.com/ohanature/cap-ou-pas-cap?month=2027-02",              # lien d'inscription à la journée du 12 février (Calendly de Tracy)
     "apercu_reperes": os.environ.get("EPIC_APERCU", "1") != "0",   # EPIC_APERCU=0 pour la version en ligne     # True = repères de blocs et emplacements photo visibles (False avant la mise en ligne)
     "avis": [],                 # vrais avis Google : [("texte", "Prénom"), ...]
@@ -144,10 +147,10 @@ def coop_logo(r):
         return f'<img src="{r}img/coopconnexion.png" alt="CoopConnexion" width="780" height="120" style="height:34px;width:auto">'
     return '<span class="coop-texte">CoopConnexion</span>'
 
-def page(path, title, desc, body, schemas=(), breadcrumb=None, og_type="website", og_image="og-epicshift.jpg"):
+def page(path, title, desc, body, schemas=(), breadcrumb=None, og_type="website", og_image="og-epicshift.jpg", noindex=False, url_propre=None):
     depth = path.count("/")
     r = "../" * depth
-    url = C["site_url"] + "/" + ("" if path == "index.html" else path)
+    url = C["site_url"] + "/" + (url_propre or ("" if path == "index.html" else path))
     navhtml = "".join(
         f'<li><a href="{r}{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t in NAV)
     bk = booking(path).replace("{r}", r)
@@ -184,7 +187,7 @@ def page(path, title, desc, body, schemas=(), breadcrumb=None, og_type="website"
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{"noindex, nofollow" if noindex else "index, follow, max-image-preview:large"}">
 <meta name="author" content="{NOM}">
 <meta name="theme-color" content="#6A0DAD">
 <meta property="og:type" content="{og_type}">
@@ -327,6 +330,8 @@ FAQ_ENTREP = [
      "Le coaching individuel est à 120 € de l'heure. Le cadrage d'un projet se fait sur devis, après l'appel découverte offert de 30 minutes."),
     ("Comment se déroule l'accompagnement ?",
      "On commence par un appel découverte de 30 minutes, offert, pour clarifier ton besoin. Ensuite on définit ensemble le format le plus utile pour toi. Tout se fait en visio."),
+    ("C'est quoi, le Shift Lab ?",
+     "Le Shift Lab prolonge le Shift du mois : deux ateliers d'une heure en visio, en petit groupe (8 personnes maximum), pour mettre en pratique la thématique du mois avec cohérence, bienveillance et coconstruction. Le premier, « Ton prix, chiffré et assumé », a lieu les lundis 18 et 25 janvier 2027 de 9 h 30 à 10 h 30 : il part du prix plancher calculé au Shift du mois du 12 janvier pour en faire ton vrai prix. 99 € TTC les 2 ateliers, maintenu à partir de 3 participants, sinon remboursement intégral."),
 ]
 FAQ_GEN = [
     ("Qui est Emeline Picoux ?",
@@ -334,7 +339,9 @@ FAQ_GEN = [
     ("Où se trouve Epic Shift ?",
      "Epic Shift est basée à Carvin (62220), dans le Pas-de-Calais, en Hauts-de-France. Les accompagnements se font en visio, partout en France."),
     ("Que sont les ateliers « Le shift du mois » ?",
-     "Des ateliers gratuits d'une heure, en visio, le 2e mardi du mois de 14 h à 15 h. De janvier à juin 2027, ils forment un parcours en 6 étapes : chiffrer, choisir, alléger, protéger, organiser, ajuster. Bientôt, chaque Shift du mois sera suivi des Shift Lab : deux ateliers payants en petit groupe pour aller plus loin sur la thématique."),
+     "Des ateliers gratuits d'une heure, en visio, le 2e mardi du mois de 14 h à 15 h. De janvier à juin 2027, ils forment un parcours en 6 étapes : chiffrer, choisir, alléger, protéger, organiser, ajuster. Chaque Shift du mois est suivi d'un Shift Lab : deux ateliers payants en petit groupe pour mettre en pratique la thématique. Les deux ont été construits pour se suivre."),
+    ("C'est quoi, le Shift Lab ?",
+     "Le Shift Lab prolonge le Shift du mois : deux ateliers d'une heure en visio, en petit groupe (8 personnes maximum), pour mettre en pratique la thématique du mois avec cohérence, bienveillance et coconstruction. Le premier, « Ton prix, chiffré et assumé », a lieu les lundis 18 et 25 janvier 2027 de 9 h 30 à 10 h 30 : il part du prix plancher calculé au Shift du mois du 12 janvier pour en faire ton vrai prix. 99 € TTC les 2 ateliers, maintenu à partir de 3 participants, sinon remboursement intégral."),
     ("C'est quoi, la journée « Cap ou pas Cap ? » ?",
      "Une journée en présentiel pour les entrepreneur·es, le vendredi 12 février 2027 de 9 h 30 à 17 h à Vitry-en-Artois, coanimée avec Tracy Donné. En 4 étapes, avec un workbook avant et après, tu clarifies ta direction, tu t'ancres et tu repars avec un plan d'action. 12 places, 150 € TTC, déjeuner compris, ou 130 € TTC par personne en duo ou pour les membres d'un réseau partenaire."),
     ("Le Human Design, qu'est-ce que ça vient faire là ?",
@@ -466,6 +473,19 @@ ATELIERS = [  # (date ISO, date affichée, verbe, livrable, question)
     ("2027-05-11", "Mardi 11 mai", "Organiser", "Ta semaine type et une règle pour la protéger", "À quoi ressemblerait ta semaine si elle suivait ton énergie ?"),
     ("2027-06-08", "Mardi 8 juin", "Ajuster", "Ton bilan chiffré et 3 ajustements", "Où en es-tu vraiment à mi-parcours ?"),
 ]
+# Prochaine session : calculée à la génération, puis recalculée dans le navigateur du visiteur (aucune mise à jour manuelle)
+import datetime as _dt
+_AUJ = _dt.date.today().isoformat()
+PROCHAIN_I = next((i for i, at in enumerate(ATELIERS) if at[0] >= _AUJ), None)
+PROCHAIN_ACC = f"{ATELIERS[PROCHAIN_I][1]} 2027, « {ATELIERS[PROCHAIN_I][2]} »" if PROCHAIN_I is not None else ""
+PROCHAIN_LI_ATTR = "" if PROCHAIN_I is not None else " hidden"
+_JS_AUJ = "var d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');"
+SCRIPT_PROCHAIN = ("<script>(function(){" + _JS_AUJ + "var ok=false;"
+                   "document.querySelectorAll('.parcours .etape-p[data-date]').forEach(function(li){var p=!ok&&li.dataset.date>=t;li.classList.toggle('premiere',p);if(p)ok=true;});})();</script>")
+SCRIPT_PROCHAIN_ACC = ("<script>(function(){" + _JS_AUJ + "var L=" + json.dumps([[d, f"{a} 2027, « {v} »"] for d, a, v, _, _ in ATELIERS], ensure_ascii=False) + ";"
+                       "var n=L.filter(function(x){return x[0]>=t;})[0];document.querySelectorAll('[data-prochain-li]').forEach(function(li){if(!n){li.hidden=true;return;}li.hidden=false;"
+                       "li.querySelectorAll('[data-prochain]').forEach(function(s){s.textContent=n[1];});});})();</script>")
+SCRIPT_JUSQUAU = ("<script>(function(){var d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');document.querySelectorAll('[data-jusquau]').forEach(function(e){if(t>e.dataset.jusquau)e.remove();});})();</script>")  # retire les éléments data-jusquau une fois la date passée
 def inscription():
     return C.get("atelier_url") or "{bk}"
 
@@ -507,13 +527,18 @@ accueil = hero(
    <h3>L'accompagnement individuel</h3>
    <p>Structure, positionnement, prix, posture : on remet de l'ordre et du cap. Aussi pour changer de poste sans changer de vie.</p>
    <ul class="liste"><li>Coaching individuel : 120 €/h</li><li>Cadrage de projet : sur devis</li><li>100 % en visio</li></ul>
+   <p class="pont" style="font-size:.95rem">Envie de tester d'abord ? <a href="{{r}}ateliers.html#shift-du-mois">Le Shift du mois est gratuit</a>.</p>
    <a class="btn" href="{{r}}accompagnement-entrepreneurs.html">Découvrir l'accompagnement</a>
   </article>
   <article class="carte">{pastille(ICO["ecran"], "pj")}
-   <span class="label">Pour toutes et tous</span>
-   <h3>Les ateliers « Le shift du mois »</h3>
-   <p>Une heure en visio, un mardi par mois : un parcours en 6 sessions, de « Chiffrer » à « Ajuster », où chaque session nourrit la suivante.</p>
-   <ul class="liste"><li>Gratuit</li><li>14 h – 15 h, en visio</li><li>Prochain : {ATELIERS[0][1]} 2027, « {ATELIERS[0][2]} »</li></ul>
+   <span class="label">Entrepreneur·es</span>
+   <h3>Les ateliers, en visio et en présentiel</h3>
+   <p>Pour avancer entre entrepreneur·es : on découvre gratuitement, puis on met en pratique en petit groupe.</p>
+   <ul class="liste">
+    <li><strong>Découvrir :</strong> le Shift du mois, 1 h en visio chaque mois, gratuit<span data-prochain-li{PROCHAIN_LI_ATTR}> (prochain : <span data-prochain>{PROCHAIN_ACC}</span>)</span></li>
+    <li><strong>Mettre en pratique :</strong> le Shift Lab, 2 ateliers en visio en petit groupe, 99 € TTC</li>
+    <li data-jusquau="2027-02-12"><strong>En présentiel :</strong> Cap ou pas Cap&nbsp;?, la journée du 12 février à Vitry-en-Artois, 150 € TTC</li>
+   </ul>{SCRIPT_PROCHAIN_ACC}{SCRIPT_JUSQUAU}
    <a class="btn" href="{{r}}ateliers.html">Voir les ateliers</a>
   </article>
  </div>
@@ -735,6 +760,14 @@ entrep = hero("Accompagnement d'entrepreneurs &amp; transitions pro",
  </div>
 </div></section>
 <section><div class="wrap">
+ <div class="centre">{T("E8")}<span class="script">Par où commencer ?</span><h2>À ton rythme, marche après marche</h2></div>
+ <div class="grid3" style="align-items:stretch;margin-top:36px">
+  <div class="carte"><span class="offre-etape">1 · Découvrir</span><h3 style="margin-top:14px">Le Shift du mois</h3><p>Une heure en visio, un mardi par mois, pour avancer sur une question concrète. <strong>Gratuit.</strong></p><a class="btn ghost" href="{{r}}ateliers.html#shift-du-mois">Voir le programme</a></div>
+  <div class="carte"><span class="offre-etape">2 · Mettre en pratique</span><h3 style="margin-top:14px">Le Shift Lab</h3><p>Deux ateliers en petit groupe pour appliquer la thématique du mois à ton activité. <strong>99 € TTC.</strong></p><a class="btn ghost" href="{{r}}ateliers.html#shift-lab">Découvrir le Shift Lab</a></div>
+  <div class="carte"><span class="offre-etape">3 · Aller plus loin</span><h3 style="margin-top:14px">L'accompagnement individuel</h3><p>Un mentorat sur mesure, en visio, pour ta situation. <strong>120 € de l'heure</strong>, cadrage de projet sur devis.</p><a class="btn ghost" href="{{bk}}">En parler 30 min (offert)</a></div>
+ </div>
+</div></section>
+<section><div class="wrap">
  <div class="centre">{T("E4")}<h2>Les 6 leviers qu'on travaille</h2></div>
  <div class="grid3" style="align-items:stretch;margin-top:36px">{lev}</div>
 </div></section>
@@ -759,51 +792,108 @@ EVENTS = [{"@context": "https://schema.org", "@type": "Event", "name": f"Le shif
            "organizer": {"@id": ORG_ID}, "performer": {"@type": "Person", "name": NOM},
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": C["site_url"] + "/ateliers.html"},
            "description": f"Atelier gratuit d'une heure en visio animé par Emeline Picoux (Epic Shift). {q} Tu repars avec : {l[0].lower() + l[1:]}."} for d, _, v, l, q in ATELIERS]
-lignes = "".join(f'<li class="etape-p{" premiere" if i == 0 else ""}"><span class="date">{a}</span><b>{v}</b><span class="livrable">{l}</span><span class="q">{q}</span></li>' for i, (_, a, v, l, q) in enumerate(ATELIERS))
-ateliers = hero("Ateliers « Le shift du mois »",
-                "Une heure en visio, un mardi par mois, pour avancer sur une question concrète de ta vie pro. Gratuit, sans engagement, et tu repars avec une action à tester.",
-                fil=["Ateliers"], script="Une heure pour avancer", code="W1") + f'''
-<section class="creme2"><div class="wrap">
- {T("W2")}<h2>Ton parcours de janvier à juin 2027</h2>
- <p><span class="script surligne">chaque session nourrit la suivante</span></p>
- <ol class="parcours">{lignes}</ol>
- <p class="infos-parcours">Le 2<sup>e</sup> mardi du mois · 14 h – 15 h · En visio · <span style="color:var(--orange)">Gratuit</span></p>
- <a class="btn" href="{inscription()}">Je m'inscris au prochain shift</a>
-</div></section>
-<section><div class="wrap grid2">
- <div>{T("W6")}
-  <span class="script surligne">En présentiel</span>
-  <h2>Cap ou pas Cap ?</h2>
-  <p>Une journée entière pour faire le tri dans ton entreprise, fixer ton cap 2027 et passer à l'action, co-animée avec Tracy Donné, kinésiologue. <strong>Vendredi 12 février 2027, 9 h 30 – 17 h, à Vitry-en-Artois.</strong> 12 places, déjeuner inclus.</p>
-  <a class="btn" href="{{r}}cap-ou-pas-cap.html">Découvrir la journée</a>
+SL_CLASSE = " complet" if C.get("shift_lab_complet") else ""
+SL_BADGE = '<span class="badge-complet">Complet</span>' if C.get("shift_lab_complet") else ""
+if C.get("shift_lab_complet"):
+    SHIFT_LAB_CTA = ('<p class="shiftlab-complet-txt"><strong>Les 8 places sont réservées.</strong> Écris-moi pour être prévenu·e du prochain Shift Lab.</p>'
+                     '<a class="btn ghost" href="{r}contact.html">Me contacter</a>')
+else:
+    SHIFT_LAB_CTA = (f'<a class="btn btn-large"{ext(C["shift_lab_url"])}>Je réserve ma place</a>'
+                     '<p class="shiftlab-note">Paiement sécurisé par Stripe, au nom de CoopConnexion - Emeline Picoux. Lien de visio envoyé par e-mail sous 24 h, puis ta facture. '
+                     f'Membre de CoopConnexion ? <a href="mailto:{C["email"]}?subject=Code%20Shift%20Lab">Demande-moi ton code</a>.</p>')
+SHIFT_LAB_EVENT = {"@context": "https://schema.org", "@type": "EventSeries", "name": "Shift Lab janvier : Ton prix, chiffré et assumé",
+    "description": "2 ateliers en visio pour transformer ton prix plancher en vrai prix, et apprendre à l'annoncer sans trembler. Petit groupe de 8 personnes maximum.",
+    "startDate": "2027-01-18T09:30:00+01:00", "endDate": "2027-01-25T10:30:00+01:00",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "inLanguage": "fr",
+    "image": C["site_url"] + "/img/shift-lab.png",
+    "location": {"@type": "VirtualLocation", "url": C["site_url"] + "/ateliers.html#shift-lab"},
+    "organizer": {"@id": ORG_ID}, "performer": {"@type": "Person", "name": NOM},
+    "maximumAttendeeCapacity": 8,
+    "offers": {"@type": "Offer", "price": "99", "priceCurrency": "EUR", "url": C["site_url"] + "/ateliers.html#shift-lab", "validFrom": "2027-01-02",
+               "availability": "https://schema.org/SoldOut" if C.get("shift_lab_complet") else "https://schema.org/InStock"},
+    "subEvent": [{"@type": "Event", "name": f"Shift Lab janvier, atelier {i} : {t}", "startDate": f"{d}T09:30:00+01:00", "endDate": f"{d}T10:30:00+01:00",
+                  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
+                  "location": {"@type": "VirtualLocation", "url": C["site_url"] + "/ateliers.html#shift-lab"}, "organizer": {"@id": ORG_ID},
+                  "image": C["site_url"] + "/img/shift-lab.png"}
+                 for i, (d, t) in enumerate([("2027-01-18", "on affine tes chiffres et on teste plusieurs scénarios"), ("2027-01-25", "tu construis ton offre autour de ce prix et tu t'entraînes à l'annoncer")], 1)]}
+NOTES_ATELIERS = {"2027-02-09": 'Idéal pour préparer <a href="{r}cap-ou-pas-cap.html">Cap ou pas Cap ?</a> (12 février)'}
+lignes = "".join(f'<li class="etape-p{" premiere" if i == PROCHAIN_I else ""}" data-date="{d}"><span class="prochain">Prochaine session</span><span class="date">{a}</span><b>{v}</b><span class="livrable">{l}</span><span class="q">{q}</span>' + (f'<span class="note-pont">{NOTES_ATELIERS[d]}</span>' if d in NOTES_ATELIERS else '') + '</li>' for i, (d, a, v, l, q) in enumerate(ATELIERS))
+ateliers = hero("Les ateliers Epic Shift",
+                "En visio ou en présentiel, des ateliers pour avancer sur ta vie d'entrepreneur·e : on découvre gratuitement, puis on met en pratique en petit groupe.",
+                fil=["Ateliers"], script="Avancer ensemble", code="W1",
+                cta='<a class="btn" href="#visio">Les ateliers en visio</a><a class="btn ghost" href="#presentiel">Les ateliers en présentiel</a>') + f"""
+<section class="creme2" id="visio"><div class="wrap">
+ <div class="centre"><span class="script surligne">Depuis chez toi</span><h2>Les ateliers en visio</h2>
+  <p class="lead" style="margin:0 auto;max-width:720px">Ils ont été construits pour se suivre : le Shift du mois pose les bases, le Shift Lab te fait passer à la pratique, en petit groupe, avec cohérence, bienveillance et coconstruction.</p></div>
+
+ <div class="offre" id="shift-du-mois">{T("W2")}
+  <div class="offre-tete"><span class="offre-etape">1 · Découvrir</span><span class="offre-prix">Gratuit</span></div>
+  <h2>Le Shift du mois</h2>
+  <p class="lead">Une heure en visio, un mardi par mois, pour avancer sur une question concrète de ta vie pro. Gratuit, sans engagement.</p>
+  <h3>Ton parcours de janvier à juin 2027</h3>
+  <p><span class="script surligne">chaque session nourrit la suivante</span></p>
+  <ol class="parcours">{lignes}</ol>{SCRIPT_PROCHAIN}
+  <p class="infos-parcours">Le 2<sup>e</sup> mardi du mois · 14 h – 15 h · En visio · <span style="color:var(--orange)">Gratuit</span></p>
+  <p class="gain"><strong>Ce que tu y gagnes :</strong> une action concrète à tester dans la semaine, et le livrable de la session.</p>
+  <a class="btn" href="{inscription()}">Je m'inscris au prochain shift</a>
+  <p class="pont">Et ensuite ? Chaque Shift du mois est suivi d'un Shift Lab pour mettre la thématique en pratique en petit groupe. <a href="#shift-lab">Découvrir le Shift Lab de janvier</a></p>
+  <div class="offre-sous">{T("W3")}
+   <h3>Comment ça se passe ?</h3>
+   <ul class="liste">
+    <li>Tu t'inscris, tu reçois le lien de la visio.</li>
+    <li>Une heure : un éclairage, un exercice, des échanges.</li>
+    <li>Tu repars avec une action concrète à tester dans la semaine.</li>
+   </ul>
+  </div>
  </div>
- <div class="photo r11" style="max-width:380px;justify-self:center"><img src="{{r}}img/cap-ou-pas-cap.jpg" alt="Cap ou pas Cap ? : journée entrepreneurs le 12 février 2027 à Vitry-en-Artois" width="900" height="900" loading="lazy"></div>
-</div></section>
-<section><div class="wrap grid2">
- <div>{T("W3")}
-  <h2>Comment ça se passe ?</h2>
-  <ul class="liste">
-   <li>Tu t'inscris, tu reçois le lien de la visio.</li>
-   <li>Une heure : un éclairage, un exercice, des échanges.</li>
-   <li>Tu repars avec une action concrète à tester dans la semaine.</li>
-  </ul>
+
+ <div class="offre offre-lab{SL_CLASSE}" id="shift-lab">{T("W5")}
+  <div class="offre-tete"><span class="offre-etape">2 · Mettre en pratique</span><span class="offre-prix">99 € TTC</span></div>
+  <div class="shiftlab">
+   <div class="shiftlab-logo"><img src="{{r}}img/shift-lab.png" alt="Logo Shift Lab" width="400" height="400" loading="lazy"></div>
+   <div class="shiftlab-corps">
+    {SL_BADGE}
+    <h2>Shift Lab janvier : Ton prix, chiffré et assumé</h2>
+    <p class="pont">Tu as calculé ton prix plancher au Shift du mois du 12 janvier ? Le Shift Lab t'aide à en faire ton vrai prix, en petit groupe, avec cohérence, bienveillance et coconstruction.</p>
+    <p>2 ateliers en visio pour transformer ton prix plancher en vrai prix, et apprendre à l'annoncer sans trembler.</p>
+    <ul class="liste">
+     <li><strong>Lundi 18 janvier 2027, 9 h 30 - 10 h 30</strong> : on affine tes chiffres et on teste plusieurs scénarios.</li>
+     <li><strong>Lundi 25 janvier 2027, 9 h 30 - 10 h 30</strong> : tu construis ton offre autour de ce prix et tu t'entraînes à l'annoncer.</li>
+    </ul>
+    <p class="gain"><strong>Ce que tu y gagnes :</strong> un prix argumenté, une offre claire et ta phrase pour l'annoncer.</p>
+    <p>Petit groupe de 8 personnes maximum. Atelier maintenu à partir de 3 participants, sinon tu es remboursé(e) intégralement.</p>
+    <p class="shiftlab-prix">99 € TTC <span>les 2 ateliers</span></p>
+    {SHIFT_LAB_CTA}
+   </div>
+  </div>
  </div>
- <div class="carte">{T("W5")}
-  <span class="script surligne">Bientôt</span>
-  <h3>Les Shift Lab : aller plus loin, en groupe</h3>
-  <p>Après chaque Shift du mois, deux ateliers en visio pour approfondir la thématique et l'appliquer à ta situation, en petit groupe. Un accompagnement collectif et payant, pour avancer avec l'énergie des autres.</p>
-  <p style="font-size:.92rem;color:var(--gris);margin:0">Les inscriptions ouvrent très bientôt. Dis-moi lors de ton appel découverte si tu veux être prévenu·e.</p>
+</div></section>
+
+<section id="presentiel"><div class="wrap">
+ <div class="centre"><span class="script surligne">En vrai</span><h2>Les ateliers en présentiel</h2></div>
+ <div class="offre">{T("W6")}
+  <div class="offre-tete"><span class="offre-etape">Journée collective</span><span class="offre-prix">150 € TTC <small style="font-size:.9rem;color:var(--gris)">· 130 € en duo ou membre partenaire</small></span></div>
+  <div class="grid2" style="align-items:center">
+   <div>
+    <h2>Cap ou pas Cap ?</h2>
+    <p>Une journée entière pour faire le tri dans ton entreprise, fixer ton cap 2027 et passer à l'action, co-animée avec Tracy Donné, kinésiologue. <strong>Vendredi 12 février 2027, 9 h 30 – 17 h, à Vitry-en-Artois.</strong> 12 places, déjeuner inclus.</p>
+    <p class="gain"><strong>Ce que tu y gagnes :</strong> ta direction clarifiée et un plan d'action pour la suite.</p>
+    <a class="btn" href="{{r}}cap-ou-pas-cap.html">Découvrir la journée</a>
+   </div>
+   <div class="photo r11" style="max-width:340px;justify-self:center"><img src="{{r}}img/cap-ou-pas-cap.jpg" alt="Cap ou pas Cap ? : journée entrepreneurs le 12 février 2027 à Vitry-en-Artois" width="900" height="900" loading="lazy"></div>
+  </div>
  </div>
 </div></section>
-<section class="creme2"><div class="wrap">
- <div class="carte" style="max-width:760px;margin:0 auto">{T("W4")}
-  <span class="script surligne">Interventions</span>
-  <h3>Ateliers et conférences sur mesure</h3>
+
+<section class="creme2" id="sur-mesure"><div class="wrap">
+ <div class="carte centre" style="max-width:760px;margin:0 auto">{T("W4")}
+  <span class="script surligne">Sur mesure</span>
+  <h2>Un atelier ou une conférence pour ton équipe ?</h2>
   <p>Pour une équipe, un réseau d'entrepreneurs ou un événement : je construis des interventions sur la posture professionnelle, la décision, l'organisation et la résilience.</p>
-  <a class="btn ghost" href="{{r}}contact.html">Me contacter</a>
+  <a class="btn" href="{{r}}contact.html">Me contacter</a>
  </div>
 </div></section>
-''' + CTA
+"""
 
 # ======================= À PROPOS =======================
 about = hero("Emeline Picoux, fondatrice d'Epic Shift",
@@ -992,12 +1082,13 @@ podcast = hero("Le podcast Epic Shift",
  <p class="lead" style="margin-left:auto;margin-right:auto">Choisis le sujet qui te parle : trois épisodes pour chacun, et le premier pour commencer.</p></div>
  {eps_html}
  <div class="centre" style="margin-top:56px"><h2 class="centre">Les derniers épisodes</h2>{lecteur_html}
- <p style="margin-top:22px"><a class="btn ghost"{ext(C["podcast_all_url"])}>Tous les épisodes, sur ton appli d'écoute</a></p></div>
+ <p style="margin-top:22px"><a class="btn ghost"{ext(C["podcast_all_url"])}>Tous les épisodes, sur ton appli d'écoute</a></p>
+ <p class="pont" style="margin-top:26px">Envie de passer de l'écoute à l'action ? <a href="{{r}}ateliers.html#shift-du-mois">Rejoins le Shift du mois</a>, un atelier gratuit en visio chaque mois.</p></div>
 </div></section>
 ''' + CTA
 
 # ======================= FAQ / CONTACT =======================
-h_all, s_all = faq_block(FAQ_GEN + FAQ_BILAN + FAQ_ENTREP)
+h_all, s_all = faq_block(list(dict.fromkeys(FAQ_GEN + FAQ_BILAN + FAQ_ENTREP)))  # sans doublons
 faqp = hero("Questions fréquentes", "Bilan de compétences, CPF, visio, accompagnement d'entrepreneurs, ateliers : toutes les réponses claires, au même endroit.", fil=["FAQ"], code="F1") + f'''
 <section class="creme2"><div class="wrap" style="max-width:860px">{T("F2")}<h2>Tes questions, mes réponses</h2>{h_all}<p style="margin-top:22px">Ta question n'y est pas ? Appelle-moi au {TEL_LINK} ou réserve ton appel découverte.</p></div></section>''' + CTA
 bk_txt = (f'<p style="margin:14px 0 8px"><strong>Choisis ton appel :</strong></p><div class="ctas" style="margin-top:0">'
@@ -1159,7 +1250,8 @@ ARTICLES = [
 <p>Parfois, il suffit d'incarner une autre posture : « Qu'est-ce que la version de moi qui a confiance déciderait ? » C'est un peu comme enfiler une veste de costume avant un rendez-vous important : elle t'aide à te tenir droit·e.</p>
 <h2>Et quand la décision concerne ta vie pro ?</h2>
 <p>Changer de poste, se reconvertir, lancer son activité : ce sont souvent des décisions plus lourdes, et c'est normal d'avoir besoin d'un cadre. Un <a href="{r}bilan-de-competences.html">bilan de compétences</a> ou un <a href="{r}accompagnement-entrepreneurs.html">accompagnement d'entrepreneur·e</a> t'aide à poser ton intention, vérifier tes pistes et décider en conscience.</p>
-<p>Ce sujet est au cœur de la mini-série <em>Face à l'indécision</em> du <a href="{r}podcast.html">podcast Epic Shift</a> : 4 épisodes pour faire s'envoler les doutes.</p>'''),
+<p>Ce sujet est au cœur de la mini-série <em>Face à l'indécision</em> du <a href="{r}podcast.html">podcast Epic Shift</a> : 4 épisodes pour faire s'envoler les doutes.</p>
+<div class="encart"><p><strong>Pour passer à l'action :</strong> le <a href="{r}ateliers.html#shift-du-mois">Shift du mois du mardi 9 février</a>, « Choisir », t'aide à trancher entre tes priorités : tu repars avec 3 objectifs du trimestre et 3 indicateurs. Gratuit, en visio.</p></div>'''),
 ]
 cards = ""
 for a in ARTICLES:
@@ -1267,6 +1359,7 @@ cap = f'''<section class="hero">{ARC_BD}<div class="wrap grid2">
    <li><strong>Inclus :</strong> matériel, supports et déjeuner partagé</li>
   </ul>
   <div class="ctas">{cap_btn}{cap_interet}</div>
+  <p class="pont">Pour t'y préparer : le <a href="{{r}}ateliers.html#shift-du-mois">Shift du mois du mardi 9 février</a>, « Choisir », gratuit et en visio.</p>
  </div>
 </div></section>
 <section><div class="wrap">
@@ -1321,9 +1414,9 @@ page("accompagnement-entrepreneurs.html",
      "Entrepreneur·e débordé·e ou salarié·e en transition ? Emeline Picoux t'accompagne en visio : structure, positionnement, prix, posture, repositionnement. Coaching 120 €/h, cadrage sur devis.",
      entrep, schemas=[SERVICE_E, s_fe], breadcrumb=[("Accompagnement d'entrepreneurs", "accompagnement-entrepreneurs.html")])
 page("ateliers.html",
-     "Ateliers gratuits en visio « Le shift du mois » | Epic Shift – Emeline Picoux",
-     "Un mardi par mois, de 14 h à 15 h, un atelier gratuit en visio pour avancer sur ta vie pro : valeur de ton heure, priorités, dire non, énergie. Programme 2027.",
-     ateliers, schemas=EVENTS, breadcrumb=[("Ateliers", "ateliers.html")])
+     "Ateliers entrepreneurs en visio et en présentiel | Epic Shift",
+     "Le Shift du mois (gratuit, en visio), le Shift Lab pour mettre en pratique (99 €) et la journée Cap ou pas Cap ? en présentiel, avec Emeline Picoux.",
+     ateliers, schemas=EVENTS + [SHIFT_LAB_EVENT], breadcrumb=[("Ateliers", "ateliers.html")])
 page("a-propos.html", "Emeline Picoux, fondatrice d'Epic Shift | Bilan de compétences et mentorat",
      "Qui est Emeline Picoux ? Plus de 10 ans de management et RH, passée elle-même par un bilan de compétences, consultante en bilan de compétences, mentore d'entrepreneurs et accompagnante Human Design. Entrepreneure associée de CoopConnexion.",
      about, schemas=[PERSON], breadcrumb=[("Qui suis-je", "a-propos.html")], og_type="profile")
@@ -1425,6 +1518,19 @@ page("bilan-de-competences-carvin.html",
      "Bilan de compétences avec une consultante basée à Carvin : 15 h 100 % en visio, finançable CPF, pour les habitants de l'agglo d'Hénin-Carvin, Lens, Douai et du bassin minier.",
      local, schemas=[SERVICE_LOCAL, s_fl],
      breadcrumb=[("Bilan de compétences", "bilan-de-competences.html"), ("Carvin et bassin minier", "bilan-de-competences-carvin.html")])
+
+# ======================= MERCI SHIFT LAB (après paiement Stripe, hors menu, non indexée) =======================
+page("merci-shift-lab.html", "Ta place est réservée ! | Shift Lab – Epic Shift", "Confirmation de ta réservation au Shift Lab de janvier.",
+     '''<section><div class="wrap" style="text-align:center;max-width:720px">''' + T("M1") + '''
+<img src="{r}img/shift-lab.png" alt="Logo Shift Lab" width="400" height="400" style="width:150px;height:auto;border-radius:50%;margin:0 auto 18px">
+<h1>Ta place est réservée !</h1>
+<p class="lead" style="margin:0 auto 14px">Merci pour ta confiance. Tu recevras le lien de visio sous 24 h, puis ta facture, par e-mail.</p>
+<p class="lead" style="margin:0 auto 14px"><strong>Rendez-vous lundi 18&nbsp;janvier à 9&nbsp;h&nbsp;30.</strong></p>
+<p class="script" style="font-size:2rem;margin:6px 0 26px">Emeline</p>
+<a class="btn" href="{r}index.html">Retour à l'accueil</a>
+<p style="margin:34px auto 12px;max-width:560px">En attendant, tu peux t'inscrire au prochain Shift du mois, gratuit et en visio.</p>
+<a class="btn ghost" href="''' + inscription() + '''">Je m'inscris au prochain shift</a></div></section>''', noindex=True, url_propre="merci-shift-lab")
+SITEMAP.remove(C["site_url"] + "/merci-shift-lab")
 
 # ======================= 404 / sitemap / robots / llms =======================
 page("404.html", "Page introuvable | Epic Shift", "Cette page n'existe pas ou plus.",
